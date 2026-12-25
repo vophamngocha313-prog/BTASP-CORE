@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ngọc Hà Store</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_89244020034_VoPhamNgocHa.styles.css" asp-append-version="true" />
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f6f8fb;
+            color: #1f2937;
+        }
+        .site-navbar {
+            background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
+        }
+        .site-navbar .navbar-brand,
+        .site-navbar .nav-link,
+        .site-navbar .navbar-text,
+        .site-navbar a {
+            color: #f8fafc !important;
+        }
+        .site-navbar .nav-link:hover,
+        .site-navbar .navbar-brand:hover {
+            color: #93c5fd !important;
+        }
+        .main-wrapper {
+            flex: 1 0 auto;
+        }
+        .page-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+        }
+        .site-footer {
+            background-color: #ffffff;
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm site-navbar shadow-sm mb-4 py-2">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold tracking-tight" asp-area="" asp-controller="Movies" asp-action="Index">
+                    Ngọc Hà Store
+                </a>
+                <button class="navbar-toggler border-light" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-2" asp-area="" asp-controller="Movies" asp-action="Index">Sản phẩm</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-2" asp-area="" asp-controller="Genres" asp-action="Index">Thể loại</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3 rounded-2" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container main-wrapper mb-4">
+        <main role="main" class="page-card p-4 p-md-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="site-footer py-3 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 text-muted small">
+            <div>&copy; @DateTime.Now.Year – 89244020034 – Võ Phạm Ngọc Hà</div>
+            <div>ASP.NET Core MVC Storefront</div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
